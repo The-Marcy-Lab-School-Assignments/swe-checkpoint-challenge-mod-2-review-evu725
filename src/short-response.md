@@ -15,12 +15,12 @@ For example, a `Notification` and an `EmailNotification` have an inheritance rel
 
 ### Response 1
 
-1. Your response...
-2. Your response...
-3. Your response...
-4. Your response...
-5. Your response...
-6. Your response...
+1. A `House` class and a `Room` class have a composition relationship because "a house has many rooms".
+2. A `Bicycle` class and a `Vehicle` class have an inheritance relationship because "a bicycle is a type of vehicle".
+3. A `School` class and a `Teacher` class have a composition relationship because "a school has many teachers".
+4. A `Penguin` class and a `Bird` class have an inheritance relationship because a "a penguin is a type of bird".
+5. An `Order` class and an `OrderItem` have a composition relationship because "an order has many order items"
+6. A `CheckingAccount` class and a `BankAccount` class have an inheritance relationship because "a checking account is a type of bank account"
 
 ---
 
@@ -34,9 +34,9 @@ b) In the `Library` class from Problem 2, the `books` and `checkedOut` arrays ar
 
 ### Response 2
 
-a) Your response...
+a) Making a property **private** restricts access to it from outside the class. This ensures that data or methods cannot be changed directly by other parts of the code or by other developers on the team. It is an example of **encapsulation**, where the class itself controls how its data is accessed or modified, usually through **getter** and **setter** methods.
 
-b) Your response...
+b) This design choice makes sense to make the `book` and `checkedOut` arrays as private because we would not want them to be accessible outside the class. We want to prevent the data from being modified. The `name` property is public because the name of the library is general information that is meant to be visible.  
 
 ---
 
@@ -80,12 +80,43 @@ c) Explain why the `withdraw` method in the original code has a logic flaw, and 
 
 ### Response 3
 
-a) Your response...
+a) The properties that should be made private are `balance` and `transactions`.  They are sensitive data and should be protected from any modifications.
 
 b) Your rewritten class...
 
 ```js
-// Write your fixed BankAccount class here
+class BankAccount {
+  #balance;
+  #transactions;
+
+  constructor(ownerName, initialBalance) {
+    this.ownerName = ownerName;
+    this.#balance = initialBalance;
+    this.#transactions = [];
+  }
+
+  get balance() {
+    return this.#balance;
+  }
+
+  get transactions() {
+    return this.#transactions;
+  }
+
+  deposit(amount) {
+    this.#balance += amount;
+    this.#transactions.push({ type: 'deposit', amount });
+  }
+
+  withdraw(amount) {
+    if (this.#balance <= 0) {
+      return `Insufficient funds.`
+    }
+
+    this.#balance -= amount;
+    this.#transactions.push({ type: 'withdrawal', amount });
+  }
+}
 ```
 
-c) Your response...
+c) The `withdraw` method has a logic flaw because it does not account for insufficient funds. In other words, it does not check whether the account has sufficient funds before attempting a withdrawal.
